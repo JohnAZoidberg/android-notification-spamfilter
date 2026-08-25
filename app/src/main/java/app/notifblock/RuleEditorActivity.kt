@@ -20,6 +20,7 @@ import android.widget.Toast
 class RuleEditorActivity : Activity() {
 
     private var ruleId = -1L
+    private var existingEnabled = true
     private var selectedPackages = mutableListOf<String>()
 
     private lateinit var nameEdit: EditText
@@ -38,6 +39,7 @@ class RuleEditorActivity : Activity() {
         val existing = intent.getLongExtra(EXTRA_RULE_ID, -1L)
             .let { id -> RuleStore.load(this).find { it.id == id } }
         ruleId = existing?.id ?: -1L
+        existingEnabled = existing?.enabled ?: true
 
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -195,7 +197,7 @@ class RuleEditorActivity : Activity() {
         val rule = Rule(
             id = if (ruleId == -1L) RuleStore.nextId(this) else ruleId,
             name = name,
-            enabled = true,
+            enabled = existingEnabled,
             mode = if (modeSpinner.selectedItemPosition == 1) RuleMode.BLOCK else RuleMode.LOG_ONLY,
             packages = selectedPackages.toList(),
             combinator = if (combinatorSpinner.selectedItemPosition == 1) Combinator.ANY else Combinator.ALL,

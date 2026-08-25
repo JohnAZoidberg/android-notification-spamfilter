@@ -65,6 +65,15 @@ class RulesActivity : Activity() {
             notifyDataSetChanged()
         }
 
+        fun move(pos: Int, delta: Int) {
+            val to = pos + delta
+            if (to < 0 || to >= rules.size) return
+            val list = rules.toMutableList()
+            list[pos] = list[to].also { list[to] = list[pos] }
+            RuleStore.save(this@RulesActivity, list)
+            reload()
+        }
+
         override fun getCount() = rules.size
         override fun getItem(pos: Int) = rules[pos]
         override fun getItemId(pos: Int) = rules[pos].id
@@ -101,6 +110,16 @@ class RulesActivity : Activity() {
                 textSize = 13f
             })
             row.addView(texts, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+            // Rule order is match priority (first match wins), so let rows
+            // be moved up/down.
+            fun arrow(label: String, delta: Int) = Button(this@RulesActivity).apply {
+                text = label
+                minWidth = 0
+                minimumWidth = dp(44)
+                setOnClickListener { move(pos, delta) }
+            }
+            row.addView(arrow("▲", -1))
+            row.addView(arrow("▼", +1))
             row.addView(Switch(this@RulesActivity).apply {
                 isChecked = rule.enabled
                 setOnCheckedChangeListener { _, checked ->

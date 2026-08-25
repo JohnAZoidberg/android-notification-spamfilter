@@ -18,7 +18,7 @@ leave the phone.
 - **Rules** combine conditions (title / text / channel / package;
   contains / equals / starts-with / regex; negatable, AND/OR) and can be scoped
   to specific apps. A rule with an app scope and no conditions mutes that app
-  entirely. First matching rule wins.
+  entirely. First matching rule wins; reorder rules with the ▲▼ buttons.
 - **Dry-run first**: new rules default to log-only mode — they tag matches in
   the history without blocking anything, so you can check for false positives
   before flipping them to Block.
