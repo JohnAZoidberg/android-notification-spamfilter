@@ -75,6 +75,10 @@ class HistoryActivity : Activity() {
             append("${e.title}\n${e.text}\n")
             append("Action: ${e.action}")
             e.ruleName?.let { append(" — rule \"$it\"") }
+            when (e.reviewed) {
+                Reviewed.DISMISSED -> append("\nReviewed: was spam")
+                Reviewed.KEPT -> append("\nReviewed: not spam")
+            }
         }
         // AlertDialog can't show a message and an item list at once, so the
         // actions go on the three dialog buttons.
@@ -88,7 +92,7 @@ class HistoryActivity : Activity() {
                         .putExtra(RuleEditorActivity.EXTRA_PREFILL_TITLE, e.title)
                 )
             }
-        if (blocked && e.reviewed == Reviewed.NEW) {
+        if (blocked) {
             dialog.setPositiveButton(R.string.action_not_spam) { _, _ -> notSpam(e) }
                 .setNegativeButton(R.string.action_dismiss) { _, _ ->
                     NotificationDb(this).setReviewed(e.id, Reviewed.DISMISSED)

@@ -41,14 +41,10 @@ class RulesActivity : Activity() {
         })
 
         adapter = RuleAdapter()
+        // Row clicks are handled per-row in getView: the enable Switch makes
+        // rows focusable, which stops ListView from delivering item clicks.
         root.addView(ListView(this).apply {
             adapter = this@RulesActivity.adapter
-            setOnItemClickListener { _, _, pos, _ ->
-                startActivity(
-                    Intent(this@RulesActivity, RuleEditorActivity::class.java)
-                        .putExtra(RuleEditorActivity.EXTRA_RULE_ID, this@RulesActivity.adapter.rules[pos].id)
-                )
-            }
         }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
 
         setContentView(root)
@@ -80,6 +76,12 @@ class RulesActivity : Activity() {
                 orientation = LinearLayout.HORIZONTAL
                 gravity = Gravity.CENTER_VERTICAL
                 setPadding(0, dp(8), 0, dp(8))
+                setOnClickListener {
+                    startActivity(
+                        Intent(this@RulesActivity, RuleEditorActivity::class.java)
+                            .putExtra(RuleEditorActivity.EXTRA_RULE_ID, rule.id)
+                    )
+                }
             }
             val texts = LinearLayout(this@RulesActivity).apply {
                 orientation = LinearLayout.VERTICAL
