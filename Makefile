@@ -8,6 +8,7 @@
 #   make screenshot   grab the phone's screen into /tmp, print the path
 #   make log          follow the app's crashes/ANRs/log lines
 #   make spam         post a test notification that looks like an ad
+#   make shade        list the notifications currently in the shade
 #   make pair CODE=123456   one-time wireless-debugging pairing
 #   make connect      attach to the phone over Wi-Fi (after pairing once)
 #
@@ -25,7 +26,7 @@ APP = app.notifblock
 SERVICE = $(APP)/$(APP).BlockerService
 APK = app/build/outputs/apk/debug/app-debug.apk
 
-.PHONY: help build test flash install run stop enable disable screenshot log crash spam connect pair devices
+.PHONY: help build test flash install run stop enable disable screenshot log crash spam shade connect pair devices
 
 help:
 	@sed -n 's/^#   /  /p' Makefile
@@ -75,6 +76,13 @@ crash:
 # end-to-end without installing actual adware.
 spam:
 	$(ADB_S) shell cmd notification post -t "'MEGA SALE 50% off'" NotifBlockTest "'Limited deal, buy now!'"
+
+# What survived in the shade - the verification half of `make spam`. One
+# record per notification (pkg/tag/etc.) plus its title and text; --noredact
+# is needed because dumpsys hides notification content by default.
+shade:
+	$(ADB_S) shell dumpsys notification --noredact | \
+	  grep -E "NotificationRecord|android\.(title|text)=" | sed 's/^ *//'
 
 # Wireless debugging. Pairing is one-time per machine: enable Developer
 # options > Wireless debugging > "Pair device with pairing code" on the

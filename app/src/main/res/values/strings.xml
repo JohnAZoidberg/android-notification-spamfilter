@@ -37,5 +37,5 @@
     <string name="filter_blocked">Blocked only</string>
     <string name="action_dismiss">Dismiss (was spam)</string>
     <string name="action_not_spam">Not spam</string>
-    <string name="action_make_rule">Create rule from this…</string>
+    <string name="action_make_rule">Make rule…</string>
 </resources>

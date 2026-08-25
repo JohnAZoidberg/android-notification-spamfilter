@@ -69,11 +69,6 @@ class HistoryActivity : Activity() {
 
     private fun showEntryDialog(e: NotificationDb.Entry) {
         val blocked = e.action == Action.BLOCKED || e.action == Action.SNOOZED
-        val options = mutableListOf(getString(R.string.action_make_rule))
-        if (blocked && e.reviewed == Reviewed.NEW) {
-            options.add(0, getString(R.string.action_dismiss))
-            options.add(1, getString(R.string.action_not_spam))
-        }
         val details = buildString {
             append("${e.appLabel} (${e.pkg})\n")
             if (e.channelId.isNotEmpty()) append("Channel: ${e.channelId}\n")
@@ -81,25 +76,28 @@ class HistoryActivity : Activity() {
             append("Action: ${e.action}")
             e.ruleName?.let { append(" — rule \"$it\"") }
         }
-        AlertDialog.Builder(this)
+        // AlertDialog can't show a message and an item list at once, so the
+        // actions go on the three dialog buttons.
+        val dialog = AlertDialog.Builder(this)
             .setTitle(e.title.ifEmpty { e.appLabel })
             .setMessage(details)
-            .setItems(options.toTypedArray()) { _, which ->
-                when (options[which]) {
-                    getString(R.string.action_dismiss) -> {
-                        NotificationDb(this).setReviewed(e.id, Reviewed.DISMISSED)
-                        adapter.reload()
-                    }
-                    getString(R.string.action_not_spam) -> notSpam(e)
-                    getString(R.string.action_make_rule) -> startActivity(
-                        Intent(this, RuleEditorActivity::class.java)
-                            .putExtra(RuleEditorActivity.EXTRA_PREFILL_PKG, e.pkg)
-                            .putExtra(RuleEditorActivity.EXTRA_PREFILL_TITLE, e.title)
-                    )
-                }
+            .setNeutralButton(R.string.action_make_rule) { _, _ ->
+                startActivity(
+                    Intent(this, RuleEditorActivity::class.java)
+                        .putExtra(RuleEditorActivity.EXTRA_PREFILL_PKG, e.pkg)
+                        .putExtra(RuleEditorActivity.EXTRA_PREFILL_TITLE, e.title)
+                )
             }
-            .setNegativeButton(android.R.string.cancel, null)
-            .show()
+        if (blocked && e.reviewed == Reviewed.NEW) {
+            dialog.setPositiveButton(R.string.action_not_spam) { _, _ -> notSpam(e) }
+                .setNegativeButton(R.string.action_dismiss) { _, _ ->
+                    NotificationDb(this).setReviewed(e.id, Reviewed.DISMISSED)
+                    adapter.reload()
+                }
+        } else {
+            dialog.setPositiveButton(android.R.string.ok, null)
+        }
+        dialog.show()
     }
 
     /** Mark kept, then offer to fix the rule that caught it. */
