@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NotifBlock</string>
+    <string name="service_label">NotifBlock notification filter</string>
+
+    <string name="status_active">Listener active — notifications are being filtered</string>
+    <string name="status_inactive">Listener inactive — grant notification access to start</string>
+    <string name="btn_open_listener_settings">Open notification access settings</string>
+    <string name="pause_switch">Pause all blocking (keep logging)</string>
+    <string name="retention_label">Keep history for</string>
+    <string name="btn_rules">Rules</string>
+    <string name="btn_history">History</string>
+
+    <string name="rules_title">Rules</string>
+    <string name="btn_add_rule">Add rule</string>
+    <string name="mode_dry_run">Dry-run</string>
+    <string name="mode_block">Block</string>
+
+    <string name="editor_title">Rule</string>
+    <string name="hint_rule_name">Rule name</string>
+    <string name="label_mode">Mode</string>
+    <string name="label_apps">Apps</string>
+    <string name="apps_all">All apps</string>
+    <string name="btn_choose_apps">Choose apps…</string>
+    <string name="label_match">Match</string>
+    <string name="match_all">ALL conditions</string>
+    <string name="match_any">ANY condition</string>
+    <string name="btn_add_condition">Add condition</string>
+    <string name="check_not">not</string>
+    <string name="check_case">match case</string>
+    <string name="hint_pattern">Pattern</string>
+    <string name="btn_save">Save</string>
+    <string name="btn_delete">Delete rule</string>
+
+    <string name="history_title">History</string>
+    <string name="filter_all">All notifications</string>
+    <string name="filter_blocked">Blocked only</string>
+    <string name="action_dismiss">Dismiss (was spam)</string>
+    <string name="action_not_spam">Not spam</string>
+    <string name="action_make_rule">Create rule from this…</string>
+</resources>
