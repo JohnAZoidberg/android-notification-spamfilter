@@ -8,6 +8,14 @@ Everything runs **on-device**: the app has **no INTERNET permission**, so
 notification content (which includes private messages and 2FA codes) can never
 leave the phone.
 
+<p align="center">
+  <img src="screenshots/settings.png" width="270"
+       alt="Main screen: listener status, blocked counters, pause toggle, history retention">
+  &nbsp;&nbsp;
+  <img src="screenshots/rule-editor.png" width="270"
+       alt="Rule editor: a Block rule matching notifications whose title contains “sale”">
+</p>
+
 ## How it works
 
 - A `BlockerService` ([`NotificationListenerService`](https://developer.android.com/reference/android/service/notification/NotificationListenerService))
