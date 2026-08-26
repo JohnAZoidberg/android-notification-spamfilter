@@ -14,6 +14,9 @@ leave the phone.
   &nbsp;&nbsp;
   <img src="screenshots/rule-editor.png" width="270"
        alt="Rule editor: a Block rule matching notifications whose title contains “sale”">
+  &nbsp;&nbsp;
+  <img src="screenshots/history.png" width="270"
+       alt="History: all notifications logged, with dry-run and blocked matches tagged [Sale spam]">
 </p>
 
 ## How it works
