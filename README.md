@@ -47,6 +47,27 @@ leave the phone.
 2. Grant notification access via the button (or `make enable` over adb).
 3. Add rules, watch them in dry-run mode in History, then switch them to Block.
 
+## Alternative to installing NotifBlock
+
+If an app puts ads in a separate notification channel, you can turn that
+channel off in Android Settings without installing NotifBlock. Use the
+read-only desktop scripts to find those channels and verify their settings.
+Connect your phone with USB debugging enabled, authorize the computer, and
+make sure `adb devices` lists it.
+
+- [Desktop viewer](notification_channels_gui.py) — run
+  `python3 notification_channels_gui.py` (requires Tkinter). Expand an app to
+  see which channels are enabled. Apps with no channels are hidden unless you
+  check **Show apps with no channels**.
+- [Command-line listing](list_notification_channels.py) — run
+  `python3 list_notification_channels.py` with `adb` on your PATH, or pass
+  `--adb /path/to/adb`. Add a package name to filter the list or `--json` to
+  export the channel settings.
+
+The scripts don't change settings or show notification contents. Use the
+Android app if you need to filter individual notifications by title or text
+while keeping the rest of the channel enabled.
+
 ## Building
 
 ```sh
