@@ -58,7 +58,8 @@ make sure `adb devices` lists it.
 - [Desktop viewer](notification_channels_gui.py) — run
   `python3 notification_channels_gui.py` (requires Tkinter). Expand an app to
   see which channels are enabled. Apps with no channels are hidden unless you
-  check **Show apps with no channels**.
+  check **Show apps with no channels**. Check **Hide disabled channels** to
+  focus on channels that are still on.
 - [Command-line listing](list_notification_channels.py) — run
   `python3 list_notification_channels.py` with `adb` on your PATH, or pass
   `--adb /path/to/adb`. Add a package name to filter the list or `--json` to

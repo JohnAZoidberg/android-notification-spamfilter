@@ -11,8 +11,22 @@ from tkinter import ttk
 from list_notification_channels import IMPORTANCE, load_apps
 
 
-def display_apps(apps, show_empty=False):
-    return [app for app in apps if show_empty or app["channels"]]
+def channel_state(app, channel):
+    cfg = channel["settings"]
+    importance = int(cfg.get("mImportance", -1000))
+    group = app["groups"].get(cfg.get("mGroup", "").strip("'"))
+    return importance, group, enabled_label(importance, group, app["app_settings"])
+
+
+def display_apps(apps, show_empty=False, hide_disabled=False):
+    visible = []
+    for app in apps:
+        channels = app["channels"]
+        if hide_disabled:
+            channels = [ch for ch in channels if not channel_state(app, ch)[2].startswith("No")]
+        if show_empty or channels:
+            visible.append({**app, "channels": channels})
+    return visible
 
 
 def enabled_label(importance, group, app_settings):
@@ -42,6 +56,9 @@ class Viewer:
         self.show_empty = tk.BooleanVar(value=False)
         ttk.Checkbutton(toolbar, text="Show apps with no channels",
                         variable=self.show_empty, command=self.populate).pack(side="left", padx=12)
+        self.hide_disabled = tk.BooleanVar(value=False)
+        ttk.Checkbutton(toolbar, text="Hide disabled channels",
+                        variable=self.hide_disabled, command=self.populate).pack(side="left")
         self.count = ttk.Label(toolbar)
         self.count.pack(side="right")
 
@@ -109,7 +126,7 @@ class Viewer:
         selected = self.tree.selection()
         self.tree.delete(*self.tree.get_children())
         self.details.clear()
-        apps = display_apps(self.apps, self.show_empty.get())
+        apps = display_apps(self.apps, self.show_empty.get(), self.hide_disabled.get())
         self.count.configure(text=f"{len(apps)} of {len(self.apps)} app entries")
         for app in apps:
             iid = f'{app["package"]}:{app["uid"]}'
@@ -120,10 +137,8 @@ class Viewer:
             for index, channel in enumerate(channels):
                 key = f"{iid}:{channel['id']}:{index}"
                 cfg = channel["settings"]
-                imp = int(cfg.get("mImportance", -1000))
+                imp, group, enabled = channel_state(app, channel)
                 status = IMPORTANCE.get(imp, "unknown").title()
-                group = app["groups"].get(cfg.get("mGroup", "").strip("'"))
-                enabled = enabled_label(imp, group, app["app_settings"])
                 self.tree.insert(iid, "end", iid=key, text=channel["name"],
                                  values=(enabled, status, channel["id"]),
                                  tags=("off",) if enabled.startswith("No") else ())
